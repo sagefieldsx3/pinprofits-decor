@@ -1,0 +1,49 @@
+---
+layout: layout.njk
+---
+<div class="container">
+  <div class="product-detail-layout">
+    <div class="product-gallery">
+      <span class="badge">{{ subcategory }}</span>
+      <img src="{{ image }}" alt="{{ title }}">
+    </div>
+    
+    <div class="product-info-column">
+      <div class="product-category">{{ category }} &bull; {{ subcategory }}</div>
+      <h1 class="product-detail-title">{{ title }}</h1>
+      
+      <div class="product-detail-rating">
+        <span class="stars">
+          {% for i in range(0, stars | default(5)) %}★{% endfor %}{% for i in range(stars | default(5), 5) %}☆{% endfor %}
+        </span>
+        <span class="rating-value">{{ rating }} / 5.0 (Customer Reviews)</span>
+      </div>
+      
+      <div class="product-detail-price-box">
+        <div>
+          <span class="price-label">Amazon Price</span>
+          <div class="price-val">{{ price }}</div>
+        </div>
+        <a href="{{ amazon_url }}" target="_blank" rel="nofollow noopener" class="btn-amazon-large">
+          <span>View on <span class="amazon-logo-text">Amazon</span></span> &rarr;
+        </a>
+      </div>
+      
+      <h3 class="product-description-header">Why We Love This</h3>
+      <div class="product-description-content">
+        {{ content | safe }}
+      </div>
+      
+      <h3 class="product-description-header">Key Features</h3>
+      <ul class="product-features-list">
+        {% for feature in features %}
+          <li><strong>&bull;</strong> {{ feature }}</li>
+        {% endfor %}
+      </ul>
+
+      <div style="margin-top: 24px; padding: 16px; background: #fff5f2; border: 1px solid #ffdcd3; border-radius: 8px; font-size: 14px;">
+        <strong>Pinterest Idea:</strong> Save this page to your <em>Modern Living Room Ideas</em> board on Pinterest for layout & styling inspiration!
+      </div>
+    </div>
+  </div>
+</div>

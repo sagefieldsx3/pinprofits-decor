@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} | PinProfits Home Decor</title>
+  
+  <!-- SEO & Pinterest Meta Tags -->
+  <meta name="description" content="{{ description }}">
+  <meta property="og:title" content="{{ title }} | PinProfits Home Decor">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:image" content="{{ image or '/images/default-share.jpg' }}">
+  <meta property="og:url" content="https://pinprofits.netlify.app{{ page.url }}">
+  <meta property="og:type" content="{{ og_type or 'website' }}">
+  <meta property="og:site_name" content="PinProfits Home Decor">
+  
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{ title }} | PinProfits Home Decor">
+  <meta name="twitter:description" content="{{ description }}">
+  <meta name="twitter:image" content="{{ image or '/images/default-share.jpg' }}">
+
+  <!-- Fonts & Styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-container">
+      <a href="/" class="logo">
+        <span class="logo-pin">Pin</span><span class="logo-profits">Profits</span>
+        <span class="logo-tagline">Decor</span>
+      </a>
+      <nav class="site-nav">
+        <ul>
+          <li><a href="/" {% if page.url == "/" %}class="active"{% endif %}>Home</a></li>
+          <li><a href="/categories/living-room/" {% if "/categories/living-room/" in page.url %}class="active"{% endif %}>Living Room</a></li>
+          <li><a href="/categories/kitchen/" {% if "/categories/kitchen/" in page.url %}class="active"{% endif %}>Kitchen</a></li>
+          <li><a href="/categories/bedroom/" {% if "/categories/bedroom/" in page.url %}class="active"{% endif %}>Bedroom</a></li>
+          <li><a href="/categories/bathroom/" {% if "/categories/bathroom/" in page.url %}class="active"{% endif %}>Bathroom</a></li>
+          <li><a href="/categories/organization/" {% if "/categories/organization/" in page.url %}class="active"{% endif %}>Organization</a></li>
+          <li><a href="/blog/" {% if "/blog/" in page.url %}class="active"{% endif %}>Blog</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-main">
+    {{ content | safe }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-container">
+      <div class="footer-about">
+        <h3>PinProfits Decor</h3>
+        <p>Curated inspiration for beautiful living. We handpick top-rated, stylish, and practical home products on Amazon to help you design a space you love.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Browse Categories</h4>
+        <ul>
+          <li><a href="/categories/living-room/">Living Room Decor</a></li>
+          <li><a href="/categories/kitchen/">Kitchen & Dining</a></li>
+          <li><a href="/categories/bedroom/">Bedroom Oasis</a></li>
+          <li><a href="/categories/bathroom/">Spa Bathroom</a></li>
+          <li><a href="/categories/organization/">Home Organization</a></li>
+        </ul>
+      </div>
+      <div class="footer-info">
+        <h4>Affiliate Disclosure</h4>
+        <p class="disclosure-text">
+          PinProfits is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, we earn from qualifying purchases.
+        </p>
+        <p class="copyright">&copy; 2026 PinProfits Decor. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

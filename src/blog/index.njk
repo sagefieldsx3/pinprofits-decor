@@ -1,0 +1,30 @@
+---
+layout: layout.njk
+title: "Home Decor & Design Blog"
+description: "Welcome to the PinProfits Decor Blog. Read our latest design guides, styling secrets, and practical tips to create a beautiful, modern home."
+eleventyExcludeFromCollections: true
+---
+<div class="category-hero" style="background-color: #f3eee9;">
+  <div class="container">
+    <h1>Our Home Design Blog</h1>
+    <p>Curated tips, design inspiration, and comprehensive styling guides written by our team of interior enthusiasts to help you design a space you love.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top: 56px; padding-bottom: 56px;">
+  <div class="blog-grid">
+    {% for post in collections.post %}
+      <div class="blog-card">
+        <div class="blog-card-image">
+          <a href="{{ post.url }}"><img src="{{ post.data.image }}" alt="{{ post.data.title }}"></a>
+        </div>
+        <div class="blog-card-content">
+          <div class="blog-date">Published &bull; {{ post.data.date }}</div>
+          <a href="{{ post.url }}"><h3 class="blog-title">{{ post.data.title }}</h3></a>
+          <p class="blog-excerpt">{{ post.data.description }}</p>
+          <a href="{{ post.url }}" class="blog-readmore">Read Design Guide &rarr;</a>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>

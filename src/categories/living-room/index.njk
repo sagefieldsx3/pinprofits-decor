@@ -1,0 +1,50 @@
+---
+layout: layout.njk
+title: "Living Room Decor Ideas"
+description: "Browse our handpicked collection of modern, boho, and cozy living room decor products. Find the best rugs, lamps, shelves, wall art, and throw pillows on Amazon."
+eleventyExcludeFromCollections: true
+---
+<div class="category-hero">
+  <div class="container">
+    <h1>Living Room Decor & Inspiration</h1>
+    <p>Discover handpicked, top-rated products to elevate your living room. From soft textures to stylish focal points, these finds blend style, comfort, and affordability.</p>
+  </div>
+</div>
+
+<div class="container" style="padding-top: 48px; padding-bottom: 48px;">
+  <div class="product-grid">
+    {% for product in collections["living-room"] %}
+      <div class="product-card">
+        <div class="product-image-wrapper">
+          <span class="badge">{{ product.data.subcategory }}</span>
+          <a href="{{ product.url }}"><img src="{{ product.data.image }}" alt="{{ product.data.title }}"></a>
+        </div>
+        <div class="product-card-content">
+          <div class="product-category">{{ product.data.category }} &bull; {{ product.data.subcategory }}</div>
+          <a href="{{ product.url }}"><h3 class="product-title">{{ product.data.title }}</h3></a>
+          
+          <div class="product-rating">
+            <span class="stars">
+              {% for i in range(0, product.data.stars | default(5)) %}★{% endfor %}{% for i in range(product.data.stars | default(5), 5) %}☆{% endfor %}
+            </span>
+            <span class="rating-value">{{ product.data.rating }} / 5.0</span>
+          </div>
+          
+          <div class="product-meta">
+            <span class="product-price">{{ product.data.price }}</span>
+            <a href="{{ product.data.amazon_url }}" target="_blank" rel="nofollow noopener" class="amazon-link">
+              Buy on Amazon
+            </a>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+
+  <div class="my-4 text-center">
+    <hr style="border: 0; border-top: 1px solid var(--color-border); margin-bottom: 32px;">
+    <h3 style="margin-bottom: 16px;">Want more styling tips?</h3>
+    <p style="color: var(--color-secondary); max-width: 600px; margin: 0 auto 24px;">Check out our blog for step-by-step guides, design inspiration, and layout ideas to make your house feel like a home.</p>
+    <a href="/blog/" class="btn">Read Our Design Blog</a>
+  </div>
+</div>
